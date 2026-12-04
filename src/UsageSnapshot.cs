@@ -41,7 +41,7 @@ namespace DotWidget
         internal static UsageSnapshot Read(string executable)
         {
             var checkedAt = DateTime.UtcNow;
-            executable = String.IsNullOrEmpty(executable) ? FindExecutable() : executable;
+            executable = CodexExecutable.Resolve(executable);
             if (executable == null)
                 return new UsageSnapshot { CheckedAt = checkedAt, Problem = "Select your installed Codex executable." };
             Process process = null;
@@ -109,22 +109,6 @@ namespace DotWidget
                 if (Object.Equals(Json.Get(message, "id"), id)) return Json.Map(message, "result");
             }
             throw new TimeoutException();
-        }
-
-        private static string FindExecutable()
-        {
-            foreach (var part in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';'))
-            {
-                var directory = part.Trim().Trim('"');
-                if (!Path.IsPathRooted(directory)) continue;
-                try
-                {
-                    var candidate = Path.Combine(directory, "codex.exe");
-                    if (File.Exists(candidate)) return candidate;
-                }
-                catch (ArgumentException) { }
-            }
-            return null;
         }
 
         internal static UsageSnapshot Parse(Dictionary<string, object> limits, Dictionary<string, object> history, DateTime now)

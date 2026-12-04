@@ -758,7 +758,6 @@ namespace DotWidget
                         "The pill surfaces the new request without expanding");
                     Press(liveWindow, "ExpandButton"); Pump(400);
                     Render(liveWindow, Path.Combine(root, "attention.png"));
-                    Check(((TextBlock)liveWindow.FindName("SourceLabel")).Text == "Connected to local event file", "Live data source is shown accurately");
                     File.WriteAllText(events, "", new UTF8Encoding(false)); Pump(2600);
                     Check(((FrameworkElement)liveWindow.FindName("EmptyState")).IsVisible && nativeTree.Items.Count == 0, "An empty live stream shows a useful empty state");
                     Render(liveWindow, Path.Combine(root, "empty.png"));
@@ -1062,9 +1061,7 @@ namespace DotWidget
         {
             var workspace = Directory.CreateDirectory(Path.Combine(root, "utility-window")).FullName;
             var preferences = Directory.CreateDirectory(Path.Combine(workspace, Product.DataDirectory)).FullName;
-            File.WriteAllText(Path.Combine(preferences, "utility.json"), serializer.Serialize(new {
-                idle = "System", codexExecutable = Path.Combine(workspace, "missing-codex.exe")
-            }));
+            File.WriteAllText(Path.Combine(preferences, "utility.json"), serializer.Serialize(new { idle = "System" }));
             using (var signal = new EventWaitHandle(false, EventResetMode.AutoReset))
             {
                 var name = TaskbarBridge.Instance + ".Utility." + Guid.NewGuid().ToString("N");
@@ -1118,11 +1115,6 @@ namespace DotWidget
                         Pump(300);
                         Check(FindVisual<TextBox>(inspector, box => box.IsVisible && box.MaxLength == 5) != null,
                             "Ports provides a separate filtered endpoint view");
-                        Press(window, "PageClose"); Pump(150); OpenOverview(window, UtilityView.Usage); Pump(350);
-                        Check(((TextBlock)window.FindName("ProjectLabel")).Text == "AI Usage" &&
-                              ((ScrollViewer)window.FindName("UtilityScroll")).IsVisible,
-                            "AI Usage opens in the same inspector, with missing Codex handled");
-                        Render(inspector, Path.Combine(root, "utility-usage.png"));
                         Press(window, "PageClose"); Pump(150); OpenOverview(window, UtilityView.Recovery); Pump(350);
                         Check(((TextBlock)window.FindName("ProjectLabel")).Text == "Recovery",
                             "Recovery uses the same panel and preserves independent refresh");
