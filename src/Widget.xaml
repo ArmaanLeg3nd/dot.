@@ -1,0 +1,371 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DotWidget;assembly=dot"
+        Title="dot. · Agent activity" Width="380" Height="484" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" FontFamily="Segoe UI"
+        FontSize="13" Foreground="#F3F3F3" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <Style TargetType="ToolTip"><Setter Property="Background" Value="#EB242424"/><Setter Property="Foreground" Value="#F0F0F0"/><Setter Property="BorderBrush" Value="#55FFFFFF"/><Setter Property="Padding" Value="8,5"/></Style>
+    <Style x:Key="IconButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#C4C4C4"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Width" Value="26"/><Setter Property="Height" Value="26"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#19FFFFFF"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#88FFFFFF"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#30FFFFFF"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.42"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="TextButton" TargetType="Button" BasedOn="{StaticResource IconButton}"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="28"/><Setter Property="Padding" Value="8,4"/></Style>
+    <Style x:Key="DotCard" TargetType="Button">
+      <Setter Property="Foreground" Value="#EEF0F4"/><Setter Property="Background" Value="Transparent"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Card" CornerRadius="9" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Card" Property="Background" Value="#30333A"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="#9EB8E7"/><Setter TargetName="Card" Property="BorderThickness" Value="1"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Card" Property="Background" Value="#383D46"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="DotTab" TargetType="Button">
+      <Setter Property="Foreground" Value="#AAB1BE"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="0,0,0,2"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Underline" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="{TemplateBinding Padding}">
+          <ContentPresenter VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="Tag" Value="True"><Setter Property="Foreground" Value="#EEF0F4"/><Setter TargetName="Underline" Property="BorderBrush" Value="#9EB8E7"/></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#EEF0F4"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Underline" Property="Background" Value="#30333A"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#707681"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="DotTableHeader" TargetType="GridViewColumnHeader">
+      <Setter Property="Foreground" Value="#AAB1BE"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="7,5"/><Setter Property="FontSize" Value="11"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="GridViewColumnHeader">
+        <Border x:Name="HeaderSurface" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderBrush="#35383E" BorderThickness="0,0,0,1"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="HeaderSurface" Property="Background" Value="#24FFFFFF"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="HeaderSurface" Property="BorderBrush" Value="#90FFFFFF"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="DotTableRow" TargetType="ListViewItem">
+      <Setter Property="Foreground" Value="#EEF0F4"/><Setter Property="Padding" Value="0,3"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListViewItem"><Border x:Name="RowSurface" CornerRadius="5" Padding="{TemplateBinding Padding}" BorderBrush="#35383E" BorderThickness="0,0,0,1" Background="Transparent"><GridViewRowPresenter Content="{TemplateBinding Content}" Columns="{TemplateBinding GridView.ColumnCollection}"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="RowSurface" Property="Background" Value="#27292D"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="RowSurface" Property="Background" Value="#30333A"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="RowSurface" Property="BorderBrush" Value="#9EB8E7"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <DataTemplate x:Key="DotProcessName">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Left" Text="{Binding Marker}" Width="15" Foreground="#AAB1BE" VerticalAlignment="Center"/>
+        <StackPanel>
+          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+          <TextBlock Text="{Binding Description}" Foreground="#AAB1BE" FontSize="10"/>
+        </StackPanel>
+      </DockPanel>
+    </DataTemplate>
+    <Style x:Key="DotPortFilter" TargetType="TextBox">
+      <Setter Property="Foreground" Value="#EEF0F4"/><Setter Property="Background" Value="#27292D"/><Setter Property="CaretBrush" Value="#EEF0F4"/>
+      <Setter Property="Padding" Value="7,3"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+        <Border x:Name="Field" Background="{TemplateBinding Background}" CornerRadius="5" BorderBrush="#454850" BorderThickness="1">
+          <ScrollViewer x:Name="PART_ContentHost" Style="{x:Null}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="#9EB8E7"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="WorkingSpinner" TargetType="Path">
+      <Setter Property="Data" Value="M 7,1 A 6,6 0 1 1 1,7"/>
+      <Setter Property="Stroke" Value="#D5E0EF"/>
+      <Setter Property="StrokeThickness" Value="1.6"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+      <Setter Property="Width" Value="14"/>
+      <Setter Property="Height" Value="14"/>
+      <Setter Property="Stretch" Value="None"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="IsHitTestVisible" Value="False"/>
+      <Setter Property="Visibility" Value="Collapsed"/>
+      <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+    </Style>
+    <Style x:Key="SlimBar" TargetType="ScrollBar">
+      <Setter Property="Width" Value="8"/><Setter Property="MinWidth" Value="8"/><Setter Property="Background" Value="Transparent"/><Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Border Background="Transparent" Width="8"><Track x:Name="PART_Track" IsDirectionReversed="True" Focusable="False"><Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton><Track.Thumb><Thumb MinHeight="16"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Width="3" CornerRadius="1.5" Background="#58FFFFFF" HorizontalAlignment="Center" MinHeight="16"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Border></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ScrollViewer"><Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/><Setter Property="PanningMode" Value="VerticalOnly"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollViewer"><Grid><ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" CanContentScroll="{TemplateBinding CanContentScroll}" Margin="0,0,8,0"/><ScrollBar x:Name="PART_VerticalScrollBar" Style="{StaticResource SlimBar}" Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="8" MinWidth="8" Margin="0,4,1,4" Minimum="0" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Value="{TemplateBinding VerticalOffset}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/><ScrollBar x:Name="PART_HorizontalScrollBar" Orientation="Horizontal" Visibility="Collapsed" Value="0"/></Grid></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#E0E0E0"/><Setter Property="Margin" Value="0,9"/><Setter Property="FontSize" Value="12"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions><ContentPresenter VerticalAlignment="Center"/><Border x:Name="Track" Grid.Column="1" Width="30" Height="17" Background="#30FFFFFF" CornerRadius="9"><Ellipse x:Name="Knob" Fill="#999999" Width="11" Height="11" HorizontalAlignment="Left" Margin="3,0"/></Border></Grid><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#70FFFFFF"/><Setter TargetName="Knob" Property="Fill" Value="#FFFFFF"/><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="White"/><Setter TargetName="Track" Property="BorderThickness" Value="1"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="BranchToggle" TargetType="ToggleButton">
+      <Setter Property="Width" Value="16"/><Setter Property="Height" Value="28"/><Setter Property="Focusable" Value="False"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"><Path x:Name="Arrow" Data="M 0,0 L 4,4 L 0,8" Stroke="#BABABA" StrokeThickness="1.1" Width="4" Height="8" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform Angle="0"/></Path.RenderTransform></Path></Border><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Arrow" Property="RenderTransform"><Setter.Value><RotateTransform Angle="90"/></Setter.Value></Setter></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="TreeViewItem">
+      <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TreeViewItem">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition x:Name="ExpanderColumn" Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Border x:Name="Row" Grid.Column="1" CornerRadius="8" Background="Transparent"/>
+          <ToggleButton x:Name="Expander" Style="{StaticResource BranchToggle}" VerticalAlignment="Top" Margin="0,4,0,0" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"/>
+          <ContentPresenter Grid.Column="1" x:Name="PART_Header" ContentSource="Header" HorizontalAlignment="Stretch"/>
+          <Border x:Name="ChildrenBorder" Grid.Row="1" Grid.Column="1" BorderBrush="#28FFFFFF" BorderThickness="1,0,0,0" Margin="-8,0,0,0" Padding="7,0,0,0"><ItemsPresenter x:Name="ItemsHost"/></Border>
+        </Grid>
+        <ControlTemplate.Triggers><Trigger Property="IsExpanded" Value="False"><Setter TargetName="ChildrenBorder" Property="Visibility" Value="Collapsed"/></Trigger><DataTrigger Binding="{Binding Kind}" Value="session"><Setter TargetName="Expander" Property="Visibility" Value="Collapsed"/><Setter TargetName="ExpanderColumn" Property="Width" Value="0"/><Setter TargetName="ChildrenBorder" Property="Margin" Value="0"/><Setter TargetName="ChildrenBorder" Property="Padding" Value="0"/><Setter TargetName="ChildrenBorder" Property="BorderThickness" Value="0"/></DataTrigger><Trigger Property="HasItems" Value="False"><Setter TargetName="Expander" Property="Visibility" Value="Hidden"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#11FFFFFF"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="Background" Value="#14FFFFFF"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <HierarchicalDataTemplate DataType="{x:Type local:TreeNode}" ItemsSource="{Binding Children}">
+      <Grid ToolTip="{Binding Hint}">
+        <Grid x:Name="AgentHeader">
+          <Border BorderBrush="#35383E" BorderThickness="0,0,0,1"/>
+          <Grid Margin="2,9,3,9"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Width="Auto" Height="Auto" Padding="0" HorizontalContentAlignment="Stretch" Tag="{Binding Agent}" AutomationProperties.Name="{Binding AccessibleName}" ToolTip="Open agent details">
+              <Button.Style>
+                <Style TargetType="Button">
+                  <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Cursor" Value="Hand"/>
+                  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Chrome" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" CornerRadius="6"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#60FFFFFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+                </Style>
+              </Button.Style>
+              <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="{Binding Title}" Foreground="#F4F6FB" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Subtitle}" Foreground="#C0C5CE" FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding Subtitle}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </StackPanel>
+            </Button>
+            <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{Binding StatusBrush}" FontSize="12" VerticalAlignment="Center"/>
+          </Grid>
+        </Grid>
+        <Grid x:Name="ProjectHeader" Visibility="Collapsed" Margin="3,7,5,7">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="{Binding Title}" Foreground="#F4F6FB" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Grid.Column="1" Text="{Binding Description}" Foreground="#9BA3B0" FontSize="10" Margin="7,0,0,0" VerticalAlignment="Center"/>
+        </Grid>
+        <Grid x:Name="ChatHeader" Visibility="Collapsed" Margin="-3,1,4,1">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Button Style="{StaticResource DotCard}" BorderBrush="#35383E" BorderThickness="0,0,0,1" Tag="{Binding Chat}" AutomationProperties.Name="{Binding AccessibleName}" Height="Auto" HorizontalContentAlignment="Stretch" Padding="5,9">
+            <StackPanel>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Title}" Foreground="#F4F6FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="1" Text="{Binding ChatStatus}" Foreground="{Binding ChatDescriptionBrush}" FontSize="10" VerticalAlignment="Center">
+                  <TextBlock.Style><Style TargetType="TextBlock">
+                    <Setter Property="Margin" Value="8,0,0,0"/>
+                    <Style.Triggers><DataTrigger Binding="{Binding ChatStatus}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                  </Style></TextBlock.Style>
+                </TextBlock>
+              </Grid>
+              <TextBlock Text="{Binding Description}" Foreground="#9BA3B0" FontSize="10" TextTrimming="CharacterEllipsis" Margin="0,3,0,0">
+                <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                  <DataTrigger Binding="{Binding Description}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                </Style.Triggers></Style></TextBlock.Style>
+              </TextBlock>
+              <TextBlock Text="{Binding ChatUpdate}" Foreground="#D4D8E0" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0">
+                <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                  <DataTrigger Binding="{Binding ChatUpdate}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                </Style.Triggers></Style></TextBlock.Style>
+              </TextBlock>
+            </StackPanel>
+          </Button>
+          <Button x:Name="ChatCodex" Grid.Column="1" Visibility="Collapsed" Style="{StaticResource IconButton}" Tag="{Binding Chat}" CommandParameter="codex" Content="↗" ToolTip="Open in Codex" AutomationProperties.Name="{Binding CodexAccessibleName}"/>
+        </Grid>
+      </Grid>
+      <HierarchicalDataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Kind}" Value="project"><Setter TargetName="AgentHeader" Property="Visibility" Value="Collapsed"/><Setter TargetName="ProjectHeader" Property="Visibility" Value="Visible"/></DataTrigger>
+        <DataTrigger Binding="{Binding Kind}" Value="chat"><Setter TargetName="AgentHeader" Property="Visibility" Value="Collapsed"/><Setter TargetName="ChatHeader" Property="Visibility" Value="Visible"/></DataTrigger>
+        <DataTrigger Binding="{Binding CanOpenInCodex}" Value="True"><Setter TargetName="ChatCodex" Property="Visibility" Value="Visible"/></DataTrigger>
+      </HierarchicalDataTemplate.Triggers>
+    </HierarchicalDataTemplate>
+    <DataTemplate x:Key="EventTemplate">
+      <Border BorderThickness="0,0,0,1" BorderBrush="#18FFFFFF" Padding="0,8,7,8">
+        <local:ActivityTextBlock Body="{Binding Body}" Workspace="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" TextWrapping="Wrap" FontSize="12" Foreground="#D0D0D0"/>
+      </Border>
+    </DataTemplate>
+  </Window.Resources>
+  <Grid Margin="12" x:Name="Root">
+    <Border x:Name="Surface" CornerRadius="15" BorderThickness="1">
+      <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.28,1"><GradientStop Color="#D82A2A2A" Offset="0"/><GradientStop Color="#DF212121" Offset="0.48"/><GradientStop Color="#E41A1A1A" Offset="1"/></LinearGradientBrush></Border.Background>
+      <Border.BorderBrush><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#54FFFFFF" Offset="0"/><GradientStop Color="#20FFFFFF" Offset="0.55"/><GradientStop Color="#32FFFFFF" Offset="1"/></LinearGradientBrush></Border.BorderBrush>
+      <Border.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.3" Color="#000000"/></Border.Effect>
+      <Grid>
+        <Grid x:Name="OverviewView" Visibility="Collapsed">
+          <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Grid x:Name="OverviewHeader" Background="Transparent">
+            <Border BorderBrush="#16FFFFFF" BorderThickness="0,0,0,1"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0">
+              <Path Data="M 10,2 A 6,6 0 1 0 13,10" Stroke="#AAB1BE" StrokeThickness="1.15" VerticalAlignment="Center" Margin="0,0,8,0"/>
+              <TextBlock Text="dot." FontSize="14" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,14,0">
+              <Button x:Name="OverviewSettings" Style="{StaticResource IconButton}" ToolTip="Settings" AutomationProperties.Name="dot. settings" Margin="0,0,10,0"><Path Data="M 1,3 H 3 M 7,3 H 13 M 1,9 H 7 M 11,9 H 13 M 3,3 A 2,2 0 1 0 7,3 A 2,2 0 1 0 3,3 M 7,9 A 2,2 0 1 0 11,9 A 2,2 0 1 0 7,9" Stroke="#AAB1BE" StrokeThickness="1"/></Button>
+              <Button x:Name="OverviewCollapse" Style="{StaticResource IconButton}" ToolTip="Collapse · Esc" AutomationProperties.Name="Collapse dot."><Path Data="M 0,0 L 9,0" Stroke="#C4C4C4" StrokeThickness="1"/></Button>
+            </StackPanel>
+          </Grid>
+          <StackPanel Grid.Row="1" Margin="11,11,11,7">
+            <Button x:Name="OverviewFocus" Style="{StaticResource DotCard}" MinHeight="88" Padding="12,10" HorizontalContentAlignment="Stretch" Background="#27292D" BorderBrush="#35383E" BorderThickness="1" Margin="0,0,0,5" Visibility="Collapsed">
+              <DockPanel>
+                <Path x:Name="OverviewSpinner" DockPanel.Dock="Left" Style="{StaticResource WorkingSpinner}" Margin="0,0,9,0"><Path.RenderTransform><RotateTransform/></Path.RenderTransform></Path>
+                <Ellipse x:Name="OverviewStatusDot" Width="7" Height="7" DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,6,12,0" Fill="#E1B878"/>
+                <TextBlock DockPanel.Dock="Right" Text="↗" Foreground="#AAB1BE" VerticalAlignment="Center" Margin="8,0,7,0"/>
+                <StackPanel>
+                  <TextBlock x:Name="OverviewFocusState" Foreground="#E1B878" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock x:Name="OverviewFocusTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,3,0,3"/>
+                  <TextBlock x:Name="OverviewFocusDetail" Foreground="#AAB1BE" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </DockPanel>
+            </Button>
+            <ItemsControl x:Name="OverviewRows">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Style="{StaticResource DotCard}" Height="55" Padding="10,6" BorderBrush="#35383E" BorderThickness="0,1,0,0" HorizontalContentAlignment="Stretch" Tag="{Binding View}">
+                      <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="›" Foreground="#9BA3B0" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        <Path DockPanel.Dock="Left" Data="{Binding Glyph}" Stroke="#AAB1BE" StrokeThickness="1.15" StrokeLineJoin="Round" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12"/>
+                          <TextBlock Text="{Binding Detail}" Foreground="#AAB1BE" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Grid>
+        <Grid x:Name="DetailHost">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel x:Name="PageChrome" Height="50" Visibility="Collapsed" Background="Transparent">
+          <Border DockPanel.Dock="Bottom" BorderBrush="#35383E" BorderThickness="0,0,0,1"/>
+          <Button x:Name="PageBack" DockPanel.Dock="Left" Content="←" Style="{StaticResource IconButton}" ToolTip="Back · Esc" AutomationProperties.Name="Back" Margin="10,0,8,0"/>
+          <Button x:Name="PageClose" DockPanel.Dock="Right" Content="×" Style="{StaticResource IconButton}" ToolTip="Back to overview" AutomationProperties.Name="Back to overview" Margin="0,0,10,0"/>
+          <TextBlock x:Name="PageTitle" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </DockPanel>
+        <Border Grid.Row="1" x:Name="ActivityNavigation" Margin="14,0" BorderBrush="#35383E" BorderThickness="0,0,0,1" Height="37" Visibility="Collapsed">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="ActivityChatsTab" Content="Active chats" Style="{StaticResource DotTab}" Margin="0,0,15,0"/>
+            <Button x:Name="ActivityAgentsTab" Content="Agent tree" Style="{StaticResource DotTab}" Margin="0,0,15,0"/>
+            <Button x:Name="ActivityGraphTab" Content="Graph" Style="{StaticResource DotTab}"/>
+          </StackPanel>
+        </Border>
+        <Grid Grid.Row="2" x:Name="DetailContent">
+        <Grid x:Name="ExpandedView" Margin="11,0">
+          <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="34"/></Grid.RowDefinitions>
+          <Grid x:Name="DragHeader" Background="Transparent" Cursor="SizeAll"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Border Grid.ColumnSpan="2" BorderBrush="#16FFFFFF" BorderThickness="0,0,0,1"/>
+            <DockPanel VerticalAlignment="Center" Margin="1,0,9,0">
+              <Path x:Name="PanelSpinner" DockPanel.Dock="Left" Style="{StaticResource WorkingSpinner}" Margin="0,0,7,0"><Path.RenderTransform><RotateTransform/></Path.RenderTransform></Path>
+              <StackPanel>
+                <TextBlock x:Name="ProjectLabel" Text="dot." Foreground="#F4F6FB" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="SummaryTitle" Text="Waiting for agents" Foreground="#BCC4D0" FontSize="11" Margin="0,3,0,0"/>
+              </StackPanel>
+            </DockPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="SettingsButton" Style="{StaticResource IconButton}" ToolTip="Settings" AutomationProperties.Name="Widget settings"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="12"/></Button><Button x:Name="CollapseButton" Style="{StaticResource IconButton}" ToolTip="Collapse · Esc" AutomationProperties.Name="Collapse widget"><Path Data="M 0,0 L 9,0" Stroke="#C4C4C4" StrokeThickness="1"/></Button></StackPanel>
+          </Grid>
+          <Grid Grid.Row="2" Margin="-3,8,-3,6" x:Name="ContentArea">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <StackPanel x:Name="CatalogTools" Orientation="Horizontal" Visibility="Collapsed" Margin="3,0,4,6">
+              <Button x:Name="AllChatsButton" Style="{StaticResource TextButton}" Content="All"/>
+              <Button x:Name="ActiveChatsButton" Style="{StaticResource TextButton}" Content="Active" Margin="4,0,0,0"/>
+            </StackPanel>
+            <TreeView Grid.Row="1" x:Name="AgentTreeView" Foreground="#F3F3F3" Background="Transparent" BorderThickness="0" Padding="0,0,4,0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" AutomationProperties.Name="Session, agents, and activity tree"/>
+            <StackPanel Grid.Row="1" x:Name="EmptyState" Visibility="Collapsed" VerticalAlignment="Center" Margin="22,0"><TextBlock x:Name="EmptyHeading" Text="No agents yet" FontSize="15" FontWeight="SemiBold"/><TextBlock x:Name="EmptyDescription" Foreground="#BDBDBD" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,12"/></StackPanel>
+          </Grid>
+          <Grid Grid.Row="3" x:Name="Footer">
+            <Border BorderBrush="#16FFFFFF" BorderThickness="0,1,0,0"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock x:Name="SourceLabel" Text="Local activity" Foreground="#AAB1BE" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="2,0,6,0"/>
+              <Button x:Name="GraphButton" Grid.Column="1" Content="View graph" Style="{StaticResource TextButton}" Foreground="#9EB8E7" FontSize="12" Height="25" Visibility="Collapsed" ToolTip="Open the agent workflow graph" AutomationProperties.Name="Open agent workflow graph"/>
+              <Button x:Name="FilesButton" Grid.Column="2" Content="Files" Style="{StaticResource TextButton}" Foreground="#9EB8E7" FontSize="12" Height="25" Visibility="Collapsed" ToolTip="Show files edited in this chat"/>
+              <Button x:Name="ChatCodexButton" Grid.Column="3" Content="Open in Codex ↗" Style="{StaticResource TextButton}" Foreground="#9EB8E7" FontSize="12" Height="25" Visibility="Collapsed"/>
+              <Button x:Name="SourceButton" Grid.Column="4" Content="← Chats" Visibility="Collapsed" Style="{StaticResource TextButton}" FontSize="10" Height="25"/>
+            </Grid>
+          </Grid>
+          <ScrollViewer Grid.Row="2" x:Name="UtilityScroll" Visibility="Collapsed" Margin="1,8,1,0">
+            <StackPanel x:Name="UtilityBody"/>
+          </ScrollViewer>
+          <Border Grid.Row="3" x:Name="UtilityFooter" Visibility="Collapsed" BorderBrush="#35383E" BorderThickness="0,1,0,0" Margin="3,0">
+            <DockPanel>
+              <Button x:Name="UtilityFooterAction" DockPanel.Dock="Right" Style="{StaticResource TextButton}" Foreground="#9EB8E7" FontSize="11"/>
+              <TextBlock x:Name="UtilityFooterCaption" VerticalAlignment="Center" Foreground="#AAB1BE" FontSize="11" TextTrimming="CharacterEllipsis" Margin="2,0,0,0"/>
+            </DockPanel>
+          </Border>
+        </Grid>
+        <Grid x:Name="DetailView" Visibility="Collapsed" Margin="14,9">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Button x:Name="BackButton" Content="←  Agent tree" Style="{StaticResource TextButton}" HorizontalAlignment="Left" Margin="-8,0,0,0"/>
+          <StackPanel Grid.Row="1" Margin="0,12,0,8">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock x:Name="DetailName" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,10,0"/>
+              <TextBlock Grid.Column="1" x:Name="DetailStatus" FontSize="11" VerticalAlignment="Center"/>
+              <Button x:Name="DetailCodexButton" Grid.Column="2" Content="Open in Codex" Style="{StaticResource TextButton}" FontSize="11" Margin="9,0,0,0" Visibility="Collapsed"/>
+            </Grid>
+          </StackPanel>
+          <ScrollViewer Grid.Row="2" x:Name="DetailScroll" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <local:ActivityTextBlock x:Name="DetailTask" Foreground="#D0D0D0" TextWrapping="Wrap" FontSize="12" Margin="0,0,7,7"/>
+              <StackPanel x:Name="DetailHistory" Margin="0,6,0,0">
+                <TextBlock Text="Earlier activity" FontSize="11" Foreground="#B3B3B3" Margin="0,0,0,2"/>
+                <ItemsControl x:Name="DetailEvents" ItemTemplate="{StaticResource EventTemplate}"/>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+        <Grid x:Name="SettingsView" Visibility="Collapsed" Margin="14,9">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="28"/></Grid.RowDefinitions>
+          <Button x:Name="SettingsBackButton" Content="←  Back" Style="{StaticResource TextButton}" HorizontalAlignment="Left" Margin="-8,0,0,0"/>
+          <ScrollViewer Grid.Row="1"><StackPanel Margin="0,6,0,0"><TextBlock Text="Widget" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,7"/>
+            <CheckBox x:Name="TopmostCheck" Content="Always on top" IsChecked="True"/><CheckBox x:Name="MotionCheck" Content="Animations" IsChecked="True"/>
+            <CheckBox x:Name="StartupCheck" Content="Start on Startup" ToolTip="Open dot. when you sign in to Windows."/>
+            <TextBlock x:Name="StartupStatus" Visibility="Collapsed" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" FontSize="11" Foreground="#B8B8B8" Margin="0,0,0,4"/>
+            <DockPanel x:Name="IdleMetricSetting" Margin="0,8,0,7">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="IdleActivity" Content="Activity" Style="{StaticResource TextButton}"/>
+                <Button x:Name="IdleSystem" Content="System" Style="{StaticResource TextButton}"/>
+                <Button x:Name="IdleUsage" Content="AI Usage" Style="{StaticResource TextButton}"/>
+              </StackPanel>
+              <TextBlock Text="Idle pill" VerticalAlignment="Center"/>
+            </DockPanel>
+            <StackPanel x:Name="TaskbarPositionSettings" Visibility="Collapsed">
+              <Border Height="1" Background="#28FFFFFF" Margin="0,9,0,12"/>
+              <TextBlock Text="Panel position" Foreground="#BDBDBD" FontSize="11"/>
+              <DockPanel Margin="0,9,0,4">
+                <TextBlock DockPanel.Dock="Right" Foreground="#BDBDBD" Text="{Binding Value, ElementName=PanelHorizontalOffset, StringFormat={}{0:0} px}"/>
+                <TextBlock Text="Horizontal offset"/>
+              </DockPanel>
+              <Slider x:Name="PanelHorizontalOffset" Minimum="-8" Maximum="128" Value="8" SmallChange="1" LargeChange="8" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Panel horizontal offset"/>
+              <DockPanel Margin="0,9,0,4">
+                <TextBlock DockPanel.Dock="Right" Foreground="#BDBDBD" Text="{Binding Value, ElementName=PanelTaskbarGap, StringFormat={}{0:0} px}"/>
+                <TextBlock Text="Gap from taskbar"/>
+              </DockPanel>
+              <Slider x:Name="PanelTaskbarGap" Minimum="-8" Maximum="96" Value="8" SmallChange="1" LargeChange="8" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Panel gap from taskbar"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                <Button x:Name="ResetPanelPosition" Content="Reset" Style="{StaticResource TextButton}"/>
+                <Button x:Name="ApplyPanelPosition" Content="Apply" Style="{StaticResource TextButton}" Margin="4,0,0,0"/>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="CornerSettings"><Border Height="1" Background="#28FFFFFF" Margin="0,9,0,12"/><TextBlock Text="Corner" Foreground="#BDBDBD" FontSize="11"/>
+            <UniformGrid Rows="1" Columns="4" Margin="0,8,0,0"><Button x:Name="TopLeftButton" Content="↖" ToolTip="Top left" AutomationProperties.Name="Top left corner" Style="{StaticResource TextButton}" Margin="0,0,3,0"/><Button x:Name="TopRightButton" Content="↗" ToolTip="Top right" AutomationProperties.Name="Top right corner" Style="{StaticResource TextButton}" Margin="3,0"/><Button x:Name="BottomLeftButton" Content="↙" ToolTip="Bottom left" AutomationProperties.Name="Bottom left corner" Style="{StaticResource TextButton}" Margin="3,0"/><Button x:Name="BottomRightButton" Content="↘" ToolTip="Bottom right" AutomationProperties.Name="Bottom right corner" Style="{StaticResource TextButton}" Margin="3,0,0,0"/></UniformGrid></StackPanel>
+          </StackPanel></ScrollViewer>
+          <Button Grid.Row="2" x:Name="QuitButton" Content="Quit dot." Style="{StaticResource TextButton}" FontSize="11" HorizontalAlignment="Right"/>
+        </Grid>
+        </Grid>
+        </Grid>
+        <Grid x:Name="PillView" Visibility="Collapsed" Margin="10,0">
+          <Button x:Name="ExpandButton" Background="Transparent" Style="{StaticResource TextButton}" Height="Auto" HorizontalContentAlignment="Stretch" Padding="1,0" AutomationProperties.Name="Expand dot. agent activity">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Path x:Name="PillSpinner" Grid.Column="0" Style="{StaticResource WorkingSpinner}" Margin="0,0,8,0"><Path.RenderTransform><RotateTransform/></Path.RenderTransform></Path>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="PillTitle" Text="Agents working" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="PillSubtitle" Text="dot." FontSize="10" Foreground="#B8B8B8" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+              <TextBlock x:Name="PillOpenGlyph" Grid.Column="2" Width="20" Text="↗" TextAlignment="Center" Foreground="#CCCCCC" FontSize="14" VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

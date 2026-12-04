@@ -1,0 +1,6 @@
+/bin/
+/artifacts/
+/.serena/
+.dot-widget/
+dot-error.log
+*.user
